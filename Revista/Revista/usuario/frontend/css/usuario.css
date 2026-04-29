@@ -1,0 +1,349 @@
+/* usuario.css - Header negro, fondo blanco, letras negras, botones semánticos, responsivo, profesional */
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    background-color: white;
+}
+
+body {
+    background-color: white;
+    color: black;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor principal: altura completa */
+.container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+    height: 100%;
+}
+
+/* Aseguramos que el contenido dinámico (tablas, cards) tenga scroll interno si es necesario */
+#visitorView .card-body,
+.tab-pane .card-body {
+    overflow-y: auto;
+    max-height: 65vh;
+}
+.tab-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.tab-pane {
+    flex: 1;
+}
+.tab-pane .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========= HEADER NEGRO (sobrescribimos bg-white) ========= */
+.bg-white.rounded.shadow-sm.mb-4 {
+    background-color: #000000 !important;
+    color: white !important;
+    border-bottom: 3px solid #FFC107;
+    border-radius: 0.75rem !important;
+    transition: all 0.2s;
+}
+.bg-white.rounded.shadow-sm.mb-4 h2,
+.bg-white.rounded.shadow-sm.mb-4 .text-muted span,
+.bg-white.rounded.shadow-sm.mb-4 .text-muted {
+    color: white !important;
+}
+.bg-white.rounded.shadow-sm.mb-4 img {
+    filter: brightness(0) invert(1); /* hace el logo blanco si es oscuro, opcional */
+}
+.bg-white.rounded.shadow-sm.mb-4 .text-muted small {
+    color: #cccccc !important;
+}
+/* Botones dentro del header (iniciar sesión/registrarse) ajustados */
+.bg-white.rounded.shadow-sm.mb-4 .btn-outline-primary {
+    border-color: #FFC107;
+    color: #FFC107;
+}
+.bg-white.rounded.shadow-sm.mb-4 .btn-outline-primary:hover {
+    background-color: #FFC107;
+    color: black;
+}
+.bg-white.rounded.shadow-sm.mb-4 .btn-primary {
+    background-color: #FFC107;
+    border-color: #e0a800;
+    color: black;
+}
+.bg-white.rounded.shadow-sm.mb-4 .btn-primary:hover {
+    background-color: #e0a800;
+}
+
+/* ========= TARJETAS Y TABLAS ========= */
+.card {
+    background-color: white;
+    color: black;
+    border: 1px solid #e9ecef;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 1.5rem;
+    transition: transform 0.1s;
+}
+.card-header {
+    background-color: white;
+    color: black;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem 1rem 0 0 !important;
+}
+.card-footer {
+    background-color: white;
+    border-top: 1px solid #e9ecef;
+    border-radius: 0 0 1rem 1rem;
+}
+
+/* Pestañas (tabs) estilo moderno */
+.nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+    gap: 0.25rem;
+}
+.nav-tabs .nav-link {
+    color: #495057;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem 2rem 0 0;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.nav-tabs .nav-link:hover {
+    color: black;
+    background-color: #f8f9fa;
+}
+.nav-tabs .nav-link.active {
+    color: black;
+    background-color: white;
+    border-bottom: 3px solid #FFC107;
+    font-weight: 600;
+}
+
+/* ========= BOTONES SEMÁNTICOS (acción específica) ========= */
+/* Botón primario (amarillo para acciones principales tipo "Enviar", "Registrarse") */
+.btn-primary {
+    background-color: #FFC107 !important;
+    border-color: #e0a800 !important;
+    color: black !important;
+}
+.btn-primary:hover {
+    background-color: #e0a800 !important;
+    color: black !important;
+    transform: translateY(-1px);
+}
+
+/* Botón éxito (verde para comprar, descargar, aprobar) */
+.btn-success {
+    background-color: #28a745 !important;
+    border-color: #1e7e34 !important;
+    color: white !important;
+}
+.btn-success:hover {
+    background-color: #218838 !important;
+    transform: translateY(-1px);
+}
+
+/* Botón peligro (rojo para eliminar, rechazar, cerrar sesión) */
+.btn-danger {
+    background-color: #dc3545 !important;
+    border-color: #bd2130 !important;
+    color: white !important;
+}
+.btn-danger:hover {
+    background-color: #c82333 !important;
+}
+
+/* Botón advertencia (naranja para notificaciones, alertas) */
+.btn-warning {
+    background-color: #fd7e14 !important;
+    border-color: #e96b0a !important;
+    color: white !important;
+}
+.btn-warning:hover {
+    background-color: #e96b0a !important;
+}
+
+/* Botón secundario (gris para acciones neutrales) */
+.btn-secondary {
+    background-color: #6c757d !important;
+    border-color: #545b62 !important;
+    color: white !important;
+}
+.btn-secondary:hover {
+    background-color: #5a6268 !important;
+}
+
+/* Botón outline (borde con color primario) */
+.btn-outline-primary {
+    border-color: #FFC107 !important;
+    color: #856404 !important;
+}
+.btn-outline-primary:hover {
+    background-color: #FFC107 !important;
+    color: black !important;
+}
+.btn-outline-secondary {
+    border-color: #ced4da !important;
+    color: #495057 !important;
+}
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa !important;
+    color: black !important;
+}
+.btn-outline-danger {
+    border-color: #dc3545 !important;
+    color: #dc3545 !important;
+}
+.btn-outline-danger:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+/* Tamaños de botones */
+.btn-sm {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+    border-radius: 0.5rem;
+}
+
+/* Badges con colores consistentes */
+.badge.bg-success {
+    background-color: #28a745 !important;
+    color: white;
+}
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+    color: white;
+}
+.badge.bg-warning {
+    background-color: #ffc107 !important;
+    color: black;
+}
+.badge.bg-info {
+    background-color: #17a2b8 !important;
+    color: white;
+}
+
+/* Listas de descargas y publicaciones */
+.list-group-item {
+    background-color: white;
+    color: black;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem !important;
+    transition: all 0.2s;
+}
+.list-group-item:hover {
+    background-color: #fff9e6;
+    transform: translateX(4px);
+}
+
+/* Tarjetas de artículos (explorar) */
+.card .card-title {
+    font-weight: 700;
+    color: #000;
+}
+.card .rounded-circle {
+    border: 1px solid #e0e0e0;
+    object-fit: cover;
+}
+.card .bg-light {
+    background-color: #f8f9fa !important;
+}
+
+/* Alertas */
+.alert-info {
+    background-color: #e6f4ff;
+    border-color: #b8daff;
+    color: #004085;
+    border-radius: 1rem;
+}
+
+/* ========= RESPONSIVIDAD ========= */
+@media (max-width: 768px) {
+    .container {
+        padding: 0.75rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 .d-flex {
+        justify-content: center;
+        width: 100%;
+    }
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    .nav-tabs .nav-link {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.5rem;
+    }
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .row-cols-md-2 .col {
+        margin-bottom: 0.75rem;
+    }
+    .card-body .row.g-0 {
+        flex-direction: column;
+    }
+    .col-md-3 {
+        text-align: center;
+        padding: 0.5rem;
+    }
+    .col-md-9 .card-body {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    h2.h4 {
+        font-size: 1.2rem;
+    }
+    .card-title {
+        font-size: 1rem;
+    }
+    .card-text {
+        font-size: 0.85rem;
+    }
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.5rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 img {
+        height: 40px;
+    }
+    .modal-dialog {
+        margin: 1rem;
+    }
+}

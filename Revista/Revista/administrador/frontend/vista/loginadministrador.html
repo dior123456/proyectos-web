@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, user-scalable=no">
+  <title>Revista Científica | Admin Login</title>
+  <!-- RUTA CSS: carpeta 'css' al mismo nivel que la carpeta 'vista' (estructura sugerida) -->
+  <link rel="stylesheet" href="../css/loginadministrador.css">
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <h1> REVISTA CIENTÍFICA</h1>
+      <div class="gold-bar"></div>
+      <p>Portal de Administración</p>
+    </div>
+
+    <div class="login-card">
+      <div class="role-badge"></div>
+      <h2>Acceso Administrador</h2>
+      <p class="subtitle">Gestión total · categorías · publicaciones · estadísticas</p>
+
+      <!-- Se añade formulario para permitir envío con Enter y mejor semántica -->
+      <form id="loginForm" action="javascript:void(0);" method="post">
+        <div class="input-group">
+          <label> NOMBRE DE ADMIN</label>
+          <input type="text" id="adminUser" name="adminUser" placeholder="admin_revista" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label> CONTRASEÑA</label>
+          <input type="password" id="adminPass" name="adminPass" placeholder="••••••••">
+        </div>
+
+        <div class="input-group">
+          <label> CÓDIGO DE AUTENTIFICACIÓN</label>
+          <input type="text" id="adminCode" name="adminCode" placeholder="código de seguridad" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-ingresar"> INGRESAR COMO ADMINISTRADOR</button>
+      </form>
+
+      <div id="errorMsg" class="error-message"></div>
+    </div>
+
+    <footer class="footer">
+      <p> Control de artículos y categorías </p>
+    </footer>
+  </div>
+
+  <!-- RUTA JS: carpeta 'controlador' al mismo nivel que 'vista' y 'css' -->
+  <script src="../controlador/loginadministrador.js"></script>
+</body>
+</html>
+
+

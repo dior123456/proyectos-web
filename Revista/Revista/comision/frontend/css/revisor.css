@@ -1,0 +1,264 @@
+/* revisor.css - Fondo blanco, letras negras, header negro, botones con colores específicos, altura completa y responsivo */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    background-color: white;
+}
+
+body {
+    background-color: white;
+    color: black;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor principal para que ocupe toda la altura */
+.container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Ajuste para que las cards ocupen espacio */
+.container > .card, .container > div {
+    flex-shrink: 0;
+}
+.card:last-of-type {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.card:last-of-type .card-body.p-0 {
+    flex: 1;
+    overflow: auto;
+}
+
+/* ========= HEADER NEGRO (sobrescribiendo bg-white) ========= */
+.bg-white.rounded.shadow-sm.mb-4 {
+    background-color: #000000 !important;
+    color: white !important;
+    border-bottom: 3px solid #FFC107;
+    border-radius: 0.5rem !important;
+}
+.bg-white.rounded.shadow-sm.mb-4 h2,
+.bg-white.rounded.shadow-sm.mb-4 .text-muted span,
+.bg-white.rounded.shadow-sm.mb-4 .text-muted {
+    color: white !important;
+}
+.bg-white.rounded.shadow-sm.mb-4 img {
+    filter: brightness(0) invert(1);
+}
+.bg-white.rounded.shadow-sm.mb-4 .text-muted small {
+    color: #cccccc !important;
+}
+
+/* ========= TARJETAS Y CONTENEDORES ========= */
+.card {
+    background-color: white;
+    color: black;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.card-header {
+    background-color: white;
+    color: black;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+}
+.card-footer {
+    background-color: white;
+    color: #495057;
+    border-top: 1px solid #dee2e6;
+}
+
+/* ========= TABLAS ========= */
+.table {
+    background-color: white;
+    color: black;
+}
+.table-light {
+    background-color: #f8f9fa;
+    color: black;
+}
+.table-hover tbody tr:hover {
+    background-color: #fff3cd;
+}
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* Badges de categoría */
+.badge.bg-primary {
+    background-color: #6c757d !important;
+    color: white !important;
+}
+
+/* ========= BOTONES POR ACCIÓN ========= */
+/* Aprobar - verde */
+.btn-success {
+    background-color: #28a745 !important;
+    color: white !important;
+    border-color: #1e7e34 !important;
+}
+.btn-success:hover {
+    background-color: #218838 !important;
+}
+
+/* Notificar modificación - amarillo */
+.btn-warning {
+    background-color: #ffc107 !important;
+    color: black !important;
+    border-color: #e0a800 !important;
+}
+.btn-warning:hover {
+    background-color: #e0a800 !important;
+}
+
+/* Rechazar - rojo */
+.btn-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border-color: #bd2130 !important;
+}
+.btn-danger:hover {
+    background-color: #c82333 !important;
+}
+
+/* Ver archivo - gris claro */
+.btn-outline-secondary {
+    background-color: #f8f9fa !important;
+    color: #212529 !important;
+    border: 1px solid #ced4da !important;
+}
+.btn-outline-secondary:hover {
+    background-color: #e2e6ea !important;
+}
+
+/* Tamaño de botones */
+.btn-sm {
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    margin: 0.1rem;
+}
+
+/* ========= SELECTOR ========= */
+.form-select.w-auto {
+    background-color: white;
+    color: black;
+    border: 1px solid #ced4da;
+}
+.form-select:focus {
+    border-color: #FFC107;
+    box-shadow: 0 0 0 0.2rem rgba(255,193,7,0.25);
+}
+
+/* ========= RESPONSIVO Y ALTURA COMPLETA ========= */
+@media (max-width: 768px) {
+    .container {
+        padding: 0.75rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 .d-flex {
+        justify-content: center;
+        width: 100%;
+    }
+    .card-body.d-flex {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    .form-select.w-auto {
+        width: 100% !important;
+    }
+    .table td, .table th {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+    .table td:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        justify-content: flex-start;
+    }
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .card-footer {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h2.h4 {
+        font-size: 1.2rem;
+    }
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.5rem;
+    }
+    .bg-white.rounded.shadow-sm.mb-4 img {
+        height: 45px;
+    }
+}
+
+/* Contenedor opcional para alinear a la derecha */
+.logout-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 20px;
+}
+
+/* Estilo del botón */
+.btn-logout {
+  background-color: #FFC107;  /* amarillo */
+  color: #000000;             /* texto negro */
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Efecto hover (amarillo más oscuro) */
+.btn-logout:hover {
+  background-color: #E0A800;
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Efecto al hacer clic */
+.btn-logout:active {
+  transform: scale(0.98);
+  background-color: #C69500;
+}
+
+/* Opcional: foco */
+.btn-logout:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,193,7,0.5);
+}

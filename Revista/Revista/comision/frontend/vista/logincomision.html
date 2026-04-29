@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, user-scalable=no">
+  <title>Revista Científica | Comisión Login</title>
+  <link rel="stylesheet" href="../css/logincomision.css">
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <h1> REVISTA CIENTÍFICA</h1>
+      <div class="gold-bar"></div>
+      <p>Portal de la Comisión</p>
+    </div>
+
+    <div class="login-card">
+      <div class="role-badge"></div>
+      <h2>Acceso Comisión</h2>
+      <p class="subtitle">Revisión de artículos · Aprobación · Comentarios</p>
+
+      <div class="input-group">
+        <label> NOMBRE DE COMISIÓN</label>
+        <input type="text" id="comisionUser" placeholder="comision_revista" autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label> CONTRASEÑA</label>
+        <input type="password" id="comisionPass" placeholder="••••••••">
+      </div>
+
+      <div class="input-group">
+        <label> CÓDIGO DE AUTENTIFICACIÓN</label>
+        <input type="text" id="comisionCode" placeholder="código de seguridad" autocomplete="off">
+      </div>
+
+      <button class="btn-ingresar"> INGRESAR COMO COMISIÓN </button>
+
+      <div id="errorMsg" class="error-message"></div>
+    </div>
+
+    <footer class="footer">
+      <p> Revisión y aprobación de artículos </p>
+    </footer>
+  </div>
+
+  <script src="../controlador/logincomision.js"></script>
+</body>
+</html>

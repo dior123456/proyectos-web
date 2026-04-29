@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAUCA - Artículos Académicos</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/usuario.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+    <!-- HEADER CON LOGO Y ESTADO DE USUARIO -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between bg-white p-3 rounded shadow-sm mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <img src="aauca.jpg" alt="Logo AAUCA" height="50" style="object-fit: contain;" onerror="this.src='https://via.placeholder.com/50?text=AAUCA'">
+            <h2 class="h4 mb-0">Revista Digital AAUCA</h2>
+        </div>
+        <div id="userStateHeader" class="text-muted small">
+            <span id="authButtonsVisitor">
+                <button class="btn btn-sm btn-outline-primary me-1" onclick="showLoginModal()">Iniciar sesión</button>
+                <button class="btn btn-sm btn-primary" onclick="showRegisterModal()">Registrarse</button>
+            </span>
+            <span id="userInfoLogged" class="d-none">
+                <i class="bi bi-person-circle"></i> <span id="userNameDisplay">Usuario</span>
+                <button class="btn btn-sm btn-outline-danger ms-2" onclick="logout()">Cerrar sesión</button>
+            </span>
+        </div>
+    </div>
+
+    <!-- ===================== VISTA VISITANTE (NO LOGUEADO) ===================== -->
+    <div id="visitorView">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Eres un visitante. Para acceder a artículos completos, descargar o comprar, y publicar tus propios artículos, <strong>inicia sesión o regístrate</strong>.
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">📄 Últimos artículos publicados</div>
+            <div class="card-body" id="visitorArticlesList">
+                <!-- Los últimos 8 artículos se cargarán con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== VISTA USUARIO REGISTRADO (LOGUEADO) ===================== -->
+    <div id="userView" class="d-none">
+        <!-- Menú de pestañas para navegación interna -->
+        <ul class="nav nav-tabs mb-3" id="userTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="explore-tab" data-bs-toggle="tab" data-bs-target="#explore" type="button" role="tab">📚 Explorar artículos</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload" type="button" role="tab">📤 Subir artículo</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="downloads-tab" data-bs-toggle="tab" data-bs-target="#downloads" type="button" role="tab">⬇️ Mis descargas</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="published-tab" data-bs-toggle="tab" data-bs-target="#published" type="button" role="tab">📖 Mis publicaciones</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Pestaña EXPLORAR ARTÍCULOS -->
+            <div class="tab-pane fade show active" id="explore" role="tabpanel">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center">
+                        <span class="fw-semibold">📋 Catálogo de artículos</span>
+                        <div class="d-flex gap-2">
+                            <label class="fw-semibold me-1">Filtrar por categoría:</label>
+                            <select id="categoriaFiltro" class="form-select form-select-sm w-auto" onchange="filtrarArticulos()">
+                                <option value="todas">Todas</option>
+                                <option value="economia">Economía</option>
+                                <option value="administracion">Administración</option>
+                                <option value="ingenierias">Ingenierías</option>
+                                <option value="medicina">Medicina</option>
+                                <option value="interpretacion">Interpretación</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body" id="articulosLista">
+                        <!-- Los artículos se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña SUBIR ARTÍCULO -->
+            <div class="tab-pane fade" id="upload" role="tabpanel">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">📤 Publicar un nuevo artículo</div>
+                    <div class="card-body">
+                        <form id="uploadForm">
+                            <div class="mb-3">
+                                <label class="form-label">Título del artículo *</label>
+                                <input type="text" class="form-control" id="tituloArticulo" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Resumen *</label>
+                                <textarea class="form-control" id="resumenArticulo" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Categoría *</label>
+                                <select id="categoriaArticulo" class="form-select" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="economia">Economía</option>
+                                    <option value="administracion">Administración</option>
+                                    <option value="ingenierias">Ingenierías</option>
+                                    <option value="medicina">Medicina</option>
+                                    <option value="interpretacion">Interpretación</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Archivo del artículo (PDF o Word) *</label>
+                                <input type="file" class="form-control" id="archivoArticulo" accept=".pdf,.doc,.docx" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="pagoSimulado" required>
+                                <label class="form-check-label" for="pagoSimulado">Confirmo el pago de $5.00 USD (tarifa de publicación)</label>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="subirArticulo()">Enviar a revisión</button>
+                        </form>
+                        <div id="uploadResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña MIS DESCARGAS -->
+            <div class="tab-pane fade" id="downloads" role="tabpanel">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">⬇️ Artículos que has descargado</div>
+                    <div class="card-body" id="listaDescargas">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña MIS PUBLICACIONES -->
+            <div class="tab-pane fade" id="published" role="tabpanel">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">📖 Artículos que has publicado (estado de aprobación)</div>
+                    <div class="card-body" id="listaPublicaciones">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE INICIO DE SESIÓN -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Iniciar sesión</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="loginUser" class="form-control mb-2" placeholder="Usuario (ej: usuario@aauca.edu)">
+                <input type="password" id="loginPass" class="form-control" placeholder="Contraseña">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="iniciarSesion()">Entrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE REGISTRO -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registro de nuevo usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="regNombre" class="form-control mb-2" placeholder="Nombre completo">
+                <input type="email" id="regEmail" class="form-control mb-2" placeholder="Correo electrónico">
+                <input type="password" id="regPass" class="form-control" placeholder="Contraseña">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="registrarUsuario()">Registrarse</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS y script de la lógica -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // DATOS SIMULADOS (para demo)
+    let articulos = [
+        { id:1, titulo:"Impacto de la inflación en mercados emergentes", autor:"Carlos López", autorFoto:"https://randomuser.me/api/portraits/men/1.jpg", categoria:"economia", precio:"$12.00", resumen:"Estudio sobre la inflación post pandemia.", descargas:0, estado:"aprobado" },
+        { id:2, titulo:"Estrategias de liderazgo en organizaciones virtuales", autor:"Marta Fernández", autorFoto:"https://randomuser.me/api/portraits/women/2.jpg", categoria:"administracion", precio:"$9.99", resumen:"Liderazgo remoto efectivo.", estado:"aprobado" },
+        { id:3, titulo:"Optimización de redes mediante algoritmos genéticos", autor:"Javier Paredes", autorFoto:"https://randomuser.me/api/portraits/men/3.jpg", categoria:"ingenierias", precio:"$15.00", resumen:"Algoritmos aplicados a redes.", estado:"aprobado" },
+        { id:4, titulo:"Avances en terapias génicas", autor:"Dra. Silvia Rojas", autorFoto:"https://randomuser.me/api/portraits/women/4.jpg", categoria:"medicina", precio:"$18.50", resumen:"Terapias génicas de última generación.", estado:"aprobado" },
+        { id:5, titulo:"Lenguaje de señas como herramienta inclusiva", autor:"Ana Gómez", autorFoto:"https://randomuser.me/api/portraits/women/5.jpg", categoria:"interpretacion", precio:"$7.99", resumen:"Importancia de la interpretación.", estado:"aprobado" },
+        { id:6, titulo:"Economía circular en Latinoamérica", autor:"Luis Mendoza", autorFoto:"https://randomuser.me/api/portraits/men/6.jpg", categoria:"economia", precio:"$14.00", resumen:"Modelos de economía circular.", estado:"aprobado" },
+        { id:7, titulo:"Gestión de riesgos en proyectos", autor:"Patricia Lima", autorFoto:"https://randomuser.me/api/portraits/women/7.jpg", categoria:"administracion", precio:"$11.25", resumen:"Metodologías ágiles para riesgos.", estado:"aprobado" },
+        { id:8, titulo:"Diseño estructural con inteligencia artificial", autor:"Roberto Sánchez", autorFoto:"https://randomuser.me/api/portraits/men/8.jpg", categoria:"ingenierias", precio:"$22.00", resumen:"IA aplicada a la ingeniería civil.", estado:"aprobado" },
+        { id:9, titulo:"Neurología pediátrica", autor:"Dr. Casas", autorFoto:"https://randomuser.me/api/portraits/men/9.jpg", categoria:"medicina", precio:"$20.00", resumen:"Trastornos neurológicos en niños.", estado:"aprobado" },
+        { id:10, titulo:"Interpretación en conflictos culturales", autor:"Elena Ríos", autorFoto:"https://randomuser.me/api/portraits/women/10.jpg", categoria:"interpretacion", precio:"$10.50", resumen:"Mediación cultural.", estado:"aprobado" }
+    ];
+    // Usuario actual y datos de sesión
+    let usuarioLogueado = null;
+    let articulosDescargados = [];    // array de ids
+    let articulosPublicados = [];     // { titulo, resumen, categoria, estado, idSimulado }
+
+    // Función para redirigir a login/registro desde visitante
+    function redirectToLogin() {
+        window.location.href = "../vista/loginusuario.html";
+    }
+
+    // Función para renderizar la vista según login
+    function actualizarVista() {
+        if (usuarioLogueado) {
+            document.getElementById('visitorView').classList.add('d-none');
+            document.getElementById('userView').classList.remove('d-none');
+            document.getElementById('authButtonsVisitor').classList.add('d-none');
+            document.getElementById('userInfoLogged').classList.remove('d-none');
+            document.getElementById('userNameDisplay').innerText = usuarioLogueado.nombre;
+            // Cargar datos del usuario
+            cargarArticulosExplorar();
+            cargarDescargas();
+            cargarPublicaciones();
+        } else {
+            document.getElementById('visitorView').classList.remove('d-none');
+            document.getElementById('userView').classList.add('d-none');
+            document.getElementById('authButtonsVisitor').classList.remove('d-none');
+            document.getElementById('userInfoLogged').classList.add('d-none');
+            // Mostrar últimos 8 artículos al visitante con botones que redirigen a login
+            mostrarUltimosArticulosVisitante();
+        }
+    }
+
+    // Visitante: últimos 8 artículos con botones "Leer", "Descargar", "Comprar"
+    function mostrarUltimosArticulosVisitante() {
+        let ultimos = articulos.slice(0,8);
+        let html = '<div class="row row-cols-1 row-cols-md-2 g-3">';
+        ultimos.forEach(a => {
+            html += `<div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">${a.titulo}</h6>
+                                <p class="card-text small">Autor: ${a.autor}<br>Categoría: ${a.categoria} | Precio: ${a.precio}</p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="redirectToLogin()">📖 Leer</button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="redirectToLogin()">⬇️ Descargar</button>
+                                    <button class="btn btn-sm btn-success" onclick="redirectToLogin()">💰 Comprar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+        });
+        html += '</div>';
+        document.getElementById('visitorArticlesList').innerHTML = html;
+    }
+
+    // Usuario: cargar artículos con filtro
+    function cargarArticulosExplorar() {
+        let filtro = document.getElementById('categoriaFiltro').value;
+        let filtered = (filtro === 'todas') ? articulos : articulos.filter(a => a.categoria === filtro);
+        let html = '<div class="row row-cols-1 row-cols-md-2 g-3">';
+        filtered.forEach(a => {
+            html += `<div class="col">
+                        <div class="card h-100">
+                            <div class="row g-0">
+                                <div class="col-md-3 d-flex align-items-center justify-content-center bg-light p-2">
+                                    <img src="${a.autorFoto}" class="img-fluid rounded-circle" width="70" alt="Foto autor">
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${a.titulo}</h5>
+                                        <p class="card-text"><strong>Autor:</strong> ${a.autor}<br>
+                                        <strong>Categoría:</strong> ${a.categoria}<br>
+                                        <strong>Precio:</strong> ${a.precio}<br>
+                                        <strong>Resumen:</strong> ${a.resumen}</p>
+                                        <button class="btn btn-sm btn-success" onclick="comprarArticulo(${a.id})">💰 Comprar</button>
+                                        <button class="btn btn-sm btn-primary" onclick="descargarArticulo(${a.id})">⬇️ Descargar</button>
+                                        <!-- Opcional: botón Leer (podría ver resumen completo) -->
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="alert('Vista previa: ${a.resumen}')">📖 Leer resumen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+        });
+        html += '</div>';
+        document.getElementById('articulosLista').innerHTML = html;
+    }
+    function filtrarArticulos() { if(usuarioLogueado) cargarArticulosExplorar(); }
+
+    // Comprar y descargar (simulación)
+    function comprarArticulo(id) {
+        alert("Compra simulada (pago realizado). Ahora puedes descargar el artículo.");
+        descargarArticulo(id, true);
+    }
+    function descargarArticulo(id, yaComprado=false) {
+        if(!yaComprado && !confirm("¿Deseas descargar este artículo? Si no lo has comprado, debes comprarlo primero.")) return;
+        if(!articulosDescargados.includes(id)) articulosDescargados.push(id);
+        alert("Artículo descargado. Se ha agregado a 'Mis descargas'.");
+        cargarDescargas();
+    }
+    function cargarDescargas() {
+        let descargados = articulos.filter(a => articulosDescargados.includes(a.id));
+        if(descargados.length===0) {
+            document.getElementById('listaDescargas').innerHTML = '<div class="alert alert-info">Aún no has descargado ningún artículo.</div>';
+            return;
+        }
+        let html = '<ul class="list-group">';
+        descargados.forEach(a => {
+            html += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                        ${a.titulo} - ${a.autor} (${a.categoria})
+                        <a href="#" class="btn btn-sm btn-outline-secondary" onclick="alert('Simulación de apertura del archivo')">📄 Ver archivo</a>
+                    </li>`;
+        });
+        html += '</ul>';
+        document.getElementById('listaDescargas').innerHTML = html;
+    }
+
+    // Subir artículo
+    function subirArticulo() {
+        let titulo = document.getElementById('tituloArticulo').value.trim();
+        let resumen = document.getElementById('resumenArticulo').value.trim();
+        let categoria = document.getElementById('categoriaArticulo').value;
+        let archivo = document.getElementById('archivoArticulo').files[0];
+        let pagado = document.getElementById('pagoSimulado').checked;
+
+        if(!titulo || !resumen || !categoria || !archivo || !pagado) {
+            alert("Completa todos los campos y confirma el pago.");
+            return;
+        }
+        // Simular envío a comisión
+        let nuevoArticulo = {
+            id: Date.now(),
+            titulo: titulo,
+            resumen: resumen,
+            categoria: categoria,
+            autor: usuarioLogueado.nombre,
+            autorFoto: "https://randomuser.me/api/portraits/lego/1.jpg",
+            precio: "$" + (Math.random()*20+5).toFixed(2),
+            estado: "pendiente",
+            fechaSubida: new Date().toLocaleDateString()
+        };
+        articulosPublicados.push(nuevoArticulo);
+        // Simular respuesta de comisión (aprobación automática a los 2 segundos)
+        document.getElementById('uploadResult').innerHTML = '<div class="alert alert-warning">Artículo enviado a revisión. La comisión evaluará el contenido y recibirás una notificación.</div>';
+        setTimeout(() => {
+            // Simular 70% de aprobación
+            let aprobado = Math.random() > 0.3;
+            nuevoArticulo.estado = aprobado ? "aprobado" : "rechazado";
+            if(aprobado) {
+                articulos.push({...nuevoArticulo, id: nuevoArticulo.id, estado:"aprobado"});
+                document.getElementById('uploadResult').innerHTML = '<div class="alert alert-success">✅ ¡Artículo aprobado! Ya está publicado en la plataforma.</div>';
+            } else {
+                document.getElementById('uploadResult').innerHTML = '<div class="alert alert-danger">❌ Artículo rechazado. No cumple con los requisitos. Recibirás un email con detalles.</div>';
+            }
+            cargarPublicaciones();
+            cargarArticulosExplorar(); // refrescar catálogo si fue aprobado
+        }, 2000);
+        // Limpiar formulario
+        document.getElementById('uploadForm').reset();
+    }
+
+    function cargarPublicaciones() {
+        if(articulosPublicados.length===0) {
+            document.getElementById('listaPublicaciones').innerHTML = '<div class="alert alert-info">No has publicado ningún artículo aún.</div>';
+            return;
+        }
+        let html = '<div class="list-group">';
+        articulosPublicados.forEach(a => {
+            let badge = a.estado === 'pendiente' ? 'warning' : (a.estado==='aprobado' ? 'success' : 'danger');
+            html += `<div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>${a.titulo}</strong>
+                            <span class="badge bg-${badge}">${a.estado.toUpperCase()}</span>
+                        </div>
+                        <p class="mb-1 small">Categoría: ${a.categoria} | Enviado: ${a.fechaSubida}</p>
+                        <p>${a.resumen.substring(0,80)}...</p>
+                    </div>`;
+        });
+        html += '</div>';
+        document.getElementById('listaPublicaciones').innerHTML = html;
+    }
+
+    // Simulación de login/registro
+    function iniciarSesion() {
+        let user = document.getElementById('loginUser').value;
+        let pass = document.getElementById('loginPass').value;
+        if(user && pass) {
+            usuarioLogueado = { nombre: user.split('@')[0], email: user, pass: pass };
+            localStorage.setItem('simUser', JSON.stringify(usuarioLogueado));
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            actualizarVista();
+        } else alert("Ingrese usuario y contraseña");
+    }
+    function registrarUsuario() {
+        let nombre = document.getElementById('regNombre').value;
+        let email = document.getElementById('regEmail').value;
+        let pass = document.getElementById('regPass').value;
+        if(nombre && email && pass) {
+            usuarioLogueado = { nombre: nombre, email: email, pass: pass };
+            bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+            actualizarVista();
+            alert("Registro exitoso. ¡Bienvenido!");
+        } else alert("Complete todos los campos");
+    }
+    function logout() {
+        usuarioLogueado = null;
+        articulosDescargados = [];
+        articulosPublicados = [];
+        actualizarVista();
+    }
+    function showLoginModal() { new bootstrap.Modal(document.getElementById('loginModal')).show(); }
+    function showRegisterModal() { new bootstrap.Modal(document.getElementById('registerModal')).show(); }
+
+    // Cargar sesión guardada
+    let saved = localStorage.getItem('simUser');
+    if(saved) {
+        try {
+            usuarioLogueado = JSON.parse(saved);
+        } catch(e) {}
+    }
+    actualizarVista();
+</script>
+</body>
+</html>

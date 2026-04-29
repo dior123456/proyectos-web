@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión de Artículos - Comisión AAUCA</title>
+    <!-- Bootstrap 5 (CSS + JS gratis) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/revisor.css">
+   
+</head>
+<body class="bg-light">
+ 
+    <div class="container py-4">
+      
+        <!-- HEADER CON LOGO -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between bg-white p-3 rounded shadow-sm mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <img src="aauca.jpg" alt="Logo AAUCA" height="60" style="object-fit: contain;">
+                <h2 class="h4 mb-0">Comisión de Revisión</h2>
+            </div>
+            <div class="text-muted small">
+                <span>Bienvenido, Comisión</span>
+            </div>
+           <div class="logout-wrapper">
+  <button id="btnCerrarSesion" class="btn-logout">🚪 Cerrar sesión</button>
+</div>
+        </div>
+
+        <!-- DATOS PERSONALES DE LA COMISIÓN (simulados tras inicio de sesión) -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-white fw-semibold">📋 Mis datos personales</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="mb-1"><strong>Nombre:</strong> María González</p>
+                        <p class="mb-1"><strong>Comisión:</strong> Evaluación de Artículos - Economía</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-1"><strong>Email:</strong> maria.gonzalez@aauca.edu</p>
+                        <p class="mb-1"><strong>Rol:</strong> Revisor Principal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENÚ DESPLEGABLE DE CATEGORÍAS (filtro visual) -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body d-flex flex-wrap align-items-center gap-3">
+                <label for="categoriaSelect" class="fw-semibold mb-0">Filtrar por categoría:</label>
+                <select id="categoriaSelect" class="form-select w-auto">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="economia">Economía</option>
+                    <option value="administracion">Administración</option>
+                    <option value="ingenierias">Ingenierías</option>
+                    <option value="medicina">Medicina</option>
+                    <option value="interpretacion">Interpretación</option>
+                </select>
+                <span class="text-muted small">( Selecciona una categoría para revisar sus artículos )</span>
+            </div>
+        </div>
+
+        <!-- TABLA DE ARTÍCULOS POR REVISAR -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">📄 Artículos pendientes de evaluación</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor(es)</th>
+                                <th>Categoría</th>
+                                <th>Archivo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Artículo 1 - Economía -->
+                            <tr>
+                                <td>Impacto de la inflación en mercados emergentes</td>
+                                <td>Carlos López, Ana Ruiz</td>
+                                <td><span class="badge bg-primary">Economía</span></td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary" target="_blank">📄 Ver PDF</a>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1" data-bs-toggle="tooltip" title="Publicar y notificar por email">✅ Aprobar</button>
+                                    <button class="btn btn-sm btn-warning me-1 text-dark" data-bs-toggle="tooltip" title="Notificar al usuario para modificación">✏️ Notificar modificación</button>
+                                    <button class="btn btn-sm btn-danger" data-bs-toggle="tooltip" title="Rechazar artículo definitivamente">❌ Rechazar</button>
+                                </td>
+                            </tr>
+                            <!-- Artículo 2 - Administración -->
+                            <tr>
+                                <td>Estrategias de liderazgo en organizaciones virtuales</td>
+                                <td>Marta Fernández</td>
+                                <td><span class="badge bg-primary">Administración</span></td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary" target="_blank">📄 Ver PDF</a>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1">✅ Aprobar</button>
+                                    <button class="btn btn-sm btn-warning me-1 text-dark">✏️ Notificar modificación</button>
+                                    <button class="btn btn-sm btn-danger">❌ Rechazar</button>
+                                </td>
+                            </tr>
+                            <!-- Artículo 3 - Ingenierías (Word) -->
+                            <tr>
+                                <td>Optimización de redes mediante algoritmos genéticos</td>
+                                <td>Javier Paredes, Lucía Méndez</td>
+                                <td><span class="badge bg-primary">Ingenierías</span></td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary" target="_blank">📄 Ver Word</a>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1">✅ Aprobar</button>
+                                    <button class="btn btn-sm btn-warning me-1 text-dark">✏️ Notificar modificación</button>
+                                    <button class="btn btn-sm btn-danger">❌ Rechazar</button>
+                                </td>
+                            </tr>
+                            <!-- Artículo 4 - Medicina (con nota de modificación sugerida) -->
+                            <tr>
+                                <td>Avances en terapias génicas (requiere correcciones)</td>
+                                <td>Dra. Silvia Rojas</td>
+                                <td><span class="badge bg-primary">Medicina</span></td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary" target="_blank">📄 Ver PDF</a>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1">✅ Aprobar</button>
+                                    <button class="btn btn-sm btn-warning me-1 text-dark">✏️ Notificar modificación</button>
+                                    <button class="btn btn-sm btn-danger">❌ Rechazar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-muted small">
+                <i class="bi bi-info-circle"></i> Al hacer clic en <strong>Aprobar</strong>, el artículo se publicará automáticamente en la página de usuarios y se enviará un email de notificación al autor.<br>
+                <strong>Notificar modificación</strong> → el autor recibirá un email para corregir el artículo.<br>
+                <strong>Rechazar</strong> → el artículo se descarta y se notifica al autor.
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (necesario para tooltips, dropdowns, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Inicializar tooltips (opcional, sin JS personalizado solo llamada Bootstrap) -->
+    <script>
+        // Solo código Bootstrap estándar para tooltips. No es lógica de negocio.
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>
